@@ -1,0 +1,28 @@
+[project]
+name = "naverland-tracker"
+version = "0.1.0"
+description = "Personal Naver Pay Real Estate listing tracker with Discord notifications"
+requires-python = ">=3.10"
+dependencies = [
+    "apscheduler>=3.11,<4",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "pydantic-settings>=2.7,<3",
+    "rich>=13.9,<15",
+    "seleniumbase>=4.34,<5",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-asyncio>=0.25,<1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+testpaths = ["tests"]

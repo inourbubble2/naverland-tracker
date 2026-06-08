@@ -1,0 +1,25 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+data/
+latest_logs/
+downloaded_files/
+.playwright-mcp/
+naverland-*.json
+naverland-*.md
+naverland-*.png
+naverland-*.txt
+articles-*.json
+complex-markers-response.json
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

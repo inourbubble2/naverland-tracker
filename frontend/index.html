@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta
+      name="description"
+      content="갈월동과 후암동의 조건별 전월세 매물을 탐색하는 개인 대시보드"
+    >
+    <title>갈월동·후암동 매물 보드</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#property-list">매물 목록으로 이동</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <div>
+            <p class="brand-kicker">NAVER LAND TRACKER</p>
+            <h1>갈월동·후암동 매물 보드</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="sync-status" id="sync-status">데이터 불러오는 중</span>
+          <button class="button button-primary" id="refresh-button" type="button">
+            새로고침
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="config-notice is-hidden" id="config-notice" role="status">
+        <strong>통근 시간 계산 대기 중</strong>
+        <p id="config-notice-message"></p>
+      </section>
+      <section class="overview" aria-labelledby="overview-title">
+        <div class="overview-copy">
+          <p class="section-label">CURRENT SEARCH</p>
+          <h2 id="overview-title">갈월동·후암동<br>전세와 월세</h2>
+          <p>전용 7평 이상, 전세 5천·월세 보증금 5백/월세 30 이상이며 지하·반지하·1층을 제외합니다.</p>
+        </div>
+        <dl class="summary-grid" id="summary-grid" aria-label="매물 요약">
+          <div class="summary-item">
+            <dt>전체 매물</dt>
+            <dd id="summary-total">0</dd>
+          </div>
+          <div class="summary-item">
+            <dt>월세</dt>
+            <dd id="summary-monthly">0</dd>
+          </div>
+          <div class="summary-item">
+            <dt>전세</dt>
+            <dd id="summary-jeonse">0</dd>
+          </div>
+          <div class="summary-item">
+            <dt>사진 보유</dt>
+            <dd id="summary-photos">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="workspace" aria-labelledby="list-title">
+        <div class="toolbar">
+          <div class="toolbar-heading">
+            <p class="section-label">SAVED PROPERTIES</p>
+            <h2 id="list-title">저장된 매물</h2>
+            <p id="result-count">0건 표시 중</p>
+          </div>
+
+          <div class="controls">
+            <label class="search-field">
+              <span>검색</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="매물명, 가격, 중개사, 전화번호, 설명"
+                autocomplete="off"
+              >
+            </label>
+
+            <fieldset class="trade-filter">
+              <legend>거래 유형</legend>
+              <button class="filter-button is-active" data-trade="all" type="button">전체</button>
+              <button class="filter-button" data-trade="B2" type="button">월세</button>
+              <button class="filter-button" data-trade="B1" type="button">전세</button>
+              <button class="filter-button favorite-filter" id="favorite-filter" type="button">
+                찜한 매물만
+              </button>
+            </fieldset>
+
+            <label class="select-field">
+              <span>정렬</span>
+              <select id="sort-select">
+                <option value="newest">최근 저장순</option>
+                <option value="confirmed">최근 확인순</option>
+                <option value="deposit-low">보증금 낮은순</option>
+                <option value="rent-low">월세 낮은순</option>
+                <option value="commute-low">회사 가까운순</option>
+                <option value="photos-high">사진 많은순</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="active-summary" id="active-summary" aria-live="polite"></div>
+        <div class="property-grid" id="property-list" aria-live="polite"></div>
+
+        <div class="state-panel" id="loading-state">
+          <div class="skeleton skeleton-wide"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+
+        <div class="state-panel is-hidden" id="empty-state">
+          <strong>조건에 맞는 매물이 없습니다.</strong>
+          <p>검색어나 거래 유형 필터를 조정해 보세요.</p>
+        </div>
+
+        <div class="state-panel state-error is-hidden" id="error-state">
+          <strong>매물 데이터를 불러오지 못했습니다.</strong>
+          <p id="error-message">서버 상태를 확인한 뒤 다시 시도해 주세요.</p>
+          <button class="button button-secondary" id="retry-button" type="button">다시 시도</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside
+      class="detail-drawer"
+      id="detail-drawer"
+      aria-labelledby="detail-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <p class="section-label">PROPERTY DETAIL</p>
+          <h2 id="detail-title">매물 상세</h2>
+        </div>
+        <button class="close-button" id="close-drawer" type="button" aria-label="상세 닫기">
+          닫기
+        </button>
+      </div>
+      <div class="drawer-content" id="drawer-content"></div>
+    </aside>
+  </body>
+</html>
